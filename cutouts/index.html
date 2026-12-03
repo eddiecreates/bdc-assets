@@ -24,7 +24,7 @@ p{color:#a3aab6;max-width:720px;margin:0 0 24px}
 <div class="g" id="g"></div>
 <script>
 fetch('../players.json', { cache: 'no-store' }).then(r => r.json()).then(j => {
-  document.getElementById('g').innerHTML = j.players.map(k => `<div class="c"><div class="im"><img src="${k}-cutout.png" alt="" loading="lazy"></div><b>${k}</b><a href="../players/${k}-card.jpg" download="${k}-photo.jpg">Photo (JPG)</a><a href="${k}-cutout.png" download="${k}-cutout.png">Cut-out (PNG)</a></div>`).join('');
+  document.getElementById('g').innerHTML = j.players.filter(k => !/^champ-/.test(k)).map(k => `<div class="c"><div class="im"><img src="${k}-cutout.png" alt="" loading="lazy"></div><b>${k}</b><a href="../players/${k}-card.jpg" download="${k}-photo.jpg">Photo (JPG)</a><a href="${k}-cutout.png" download="${k}-cutout.png">Cut-out (PNG)</a></div>`).join('');
 });
 </script>
 </body>
